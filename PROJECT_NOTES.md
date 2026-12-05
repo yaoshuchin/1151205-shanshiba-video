@@ -8,6 +8,7 @@
   - 擷取並整理研習 Padlet 看板內容至 `docs/padlet-resources.md`。
   - 完成專案初始化（`ANTIGRAVITY.md`、`README.md`、`.gitignore`、`PROJECT_NOTES.md`、`FILE_INDEX.md`）與 Git / GitHub 儲存庫設定。
   - 將 GitHub 儲存庫轉為 Public，新增 `index.html` 並啟用 GitHub Pages。
+  - 完整複刻「2026 晶盛科技線上研習｜AI Agent 教學影片」Padlet 看板（11 區段、31 則貼文）至 `index.html` 與 `assets/board.enc.json`，並以原生 Web Crypto API（PBKDF2 + AES-256-GCM）建置內部資源門禁保護，通過本機加解密驗證與資安檢查後推送部署。
 
 ## 下一步
 - 等待使用者指示要製作的第一支教學影片主題（例如：英語迷思〈為什麼 Does she likes 多了一個 s 就錯了？〉、水循環、或自訂主題）。

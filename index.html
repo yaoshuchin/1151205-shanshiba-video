@@ -3,72 +3,757 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>1151205 三師爸 AI Agent 教學影片製作</title>
+  <title>2026 晶盛科技線上研習｜AI Agent 教學影片</title>
   <style>
     :root {
-      --bg: #121212;
-      --fg: #f2f0ea;
+      --bg-purple: #2c1863;
+      --bg-purple-deep: #1e1047;
+      --header-bg: rgba(25, 13, 61, 0.86);
+      --col-header: rgba(34, 18, 78, 0.82);
+      --card-bg: #ffffff;
+      --card-pink: #fde4ec;
+      --card-yellow: #fef5d4;
+      --text-main: #1f2328;
+      --text-muted: #59636e;
       --accent: #ff7a1a;
-      --card: #1d1d1d;
-      --border: #2e2e2e;
+      --accent-purple: #7c3aed;
+      --border: rgba(255, 255, 255, 0.14);
+      --shadow: 0 6px 20px rgba(10, 5, 30, 0.28);
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
-      background: var(--bg);
-      color: var(--fg);
-      line-height: 1.7;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, -apple-system, sans-serif;
       min-height: 100vh;
+      color: #fff;
+      background-color: var(--bg-purple);
+      background-image:
+        radial-gradient(circle at 18% 22%, rgba(255, 122, 26, 0.14) 0 18px, transparent 19px),
+        radial-gradient(circle at 78% 18%, rgba(56, 189, 248, 0.14) 0 14px, transparent 15px),
+        radial-gradient(circle at 62% 76%, rgba(244, 114, 182, 0.12) 0 22px, transparent 23px),
+        radial-gradient(circle at 32% 84%, rgba(52, 211, 153, 0.12) 0 16px, transparent 17px),
+        linear-gradient(135deg, var(--bg-purple) 0%, var(--bg-purple-deep) 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    /* ── 內部資源門禁保護 ── */
+    #auth-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 2rem;
+      padding: 1.5rem;
+      background: rgba(18, 10, 42, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
     }
-    main {
-      max-width: 720px;
+
+    #auth-gate.hidden {
+      display: none;
+    }
+
+    .gate-card {
       width: 100%;
-      background: var(--card);
-      border: 1px solid var(--border);
+      max-width: 420px;
+      background: rgba(28, 17, 64, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 20px;
+      padding: 2.25rem 2rem;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+      text-align: center;
+    }
+
+    .gate-icon {
+      width: 56px;
+      height: 56px;
+      margin: 0 auto 1.1rem;
       border-radius: 16px;
-      padding: 2.5rem;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(255, 122, 26, 0.15);
-      color: var(--accent);
+      background: rgba(255, 122, 26, 0.16);
       border: 1px solid rgba(255, 122, 26, 0.4);
-      padding: 0.25rem 0.75rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 1.6rem;
+    }
+
+    .gate-card h1 {
+      font-size: 1.35rem;
       font-weight: 700;
-      margin-bottom: 1rem;
+      margin-bottom: 0.5rem;
     }
-    h1 {
-      font-size: 1.85rem;
-      margin-bottom: 0.75rem;
-      line-height: 1.35;
+
+    .gate-card p {
+      font-size: 0.92rem;
+      color: #cfc8e8;
+      margin-bottom: 1.5rem;
+      line-height: 1.6;
     }
-    p {
-      color: #c9c5bc;
-      margin-bottom: 1.25rem;
+
+    .gate-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
     }
-    .status {
-      background: #161616;
-      border-left: 4px solid var(--accent);
-      padding: 1rem 1.25rem;
+
+    .gate-input {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(12, 6, 28, 0.65);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .gate-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255, 122, 26, 0.22);
+    }
+
+    .gate-btn {
+      padding: 0.85rem 1rem;
+      border: none;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #121212;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, filter 0.15s;
+    }
+
+    .gate-btn:hover { filter: brightness(1.08); }
+    .gate-btn:active { transform: scale(0.98); }
+    .gate-btn:disabled { opacity: 0.6; cursor: wait; }
+
+    .gate-error {
+      min-height: 1.25rem;
+      font-size: 0.86rem;
+      color: #fda4af;
+      margin-top: 0.25rem;
+    }
+
+    /* ── 主看板介面 ── */
+    #app.locked {
+      filter: blur(10px);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.9rem;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .brand-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+    }
+
+    .brand-meta {
+      font-size: 0.82rem;
+      color: #d6cff0;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.12);
+      padding: 0.15rem 0.55rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      padding: 0.5rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 8, 36, 0.6);
+      color: #fff;
+      font-size: 0.88rem;
+      min-width: 220px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--accent);
+    }
+
+    .ctrl-btn {
+      padding: 0.48rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .ctrl-btn:hover { background: rgba(255, 255, 255, 0.18); }
+    .ctrl-btn.active {
+      background: var(--accent);
+      color: #121212;
+      border-color: var(--accent);
+    }
+
+    /* ── Shelf 橫向分欄（Padlet 原生版型） ── */
+    .board-shelf {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 1.25rem 1.5rem 2.5rem;
+      overflow-x: auto;
+      min-height: calc(100vh - 74px);
+    }
+
+    .board-shelf::-webkit-scrollbar { height: 10px; }
+    .board-shelf::-webkit-scrollbar-track { background: rgba(0, 0, 0, 0.2); }
+    .board-shelf::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+    }
+
+    .board-shelf.grid-mode {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      overflow-x: visible;
+    }
+
+    .column {
+      flex: 0 0 320px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: calc(100vh - 110px);
+    }
+
+    .board-shelf.grid-mode .column {
+      flex: unset;
+      max-height: none;
+    }
+
+    .col-header {
+      background: var(--col-header);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      position: sticky;
+      top: 0;
+      backdrop-filter: blur(8px);
+    }
+
+    .col-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .col-count {
+      font-size: 0.75rem;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ede9fe;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .col-posts {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    .col-posts::-webkit-scrollbar { width: 6px; }
+    .col-posts::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.22);
+      border-radius: 999px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      color: var(--text-main);
+      border-radius: 14px;
+      padding: 1rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      transition: transform 0.15s ease;
+    }
+
+    .card:hover { transform: translateY(-2px); }
+    .card.theme-pink { background: var(--card-pink); }
+    .card.theme-yellow { background: var(--card-yellow); }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .card-author {
+      font-weight: 700;
+      color: #374151;
+    }
+
+    .card-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #111827;
+      line-height: 1.4;
+    }
+
+    .card-body {
+      font-size: 0.87rem;
+      line-height: 1.6;
+      color: #24292f;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .card-body a {
+      color: #5b21b6;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      align-self: flex-start;
+      padding: 0.32rem 0.7rem;
       border-radius: 8px;
-      font-size: 0.95rem;
+      border: 1px solid #d0d7de;
+      background: #f6f8fa;
+      color: #24292f;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: #eaeef2; }
+
+    .att-box {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f9fafb;
+      transition: border-color 0.15s;
+    }
+
+    .att-box:hover { border-color: var(--accent-purple); }
+
+    .att-thumb {
+      width: 100%;
+      max-height: 170px;
+      object-fit: cover;
+      display: block;
+      background: #1f2937;
+    }
+
+    .att-info {
+      padding: 0.55rem 0.7rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #374151;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .att-badge {
+      font-size: 0.72rem;
+      padding: 0.1rem 0.45rem;
+      border-radius: 6px;
+      background: #ede9fe;
+      color: #5b21b6;
+      flex-shrink: 0;
+    }
+
+    .poll-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .poll-opt {
+      text-align: left;
+      padding: 0.55rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      background: rgba(255, 255, 255, 0.75);
+      color: #1f2937;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .poll-opt:hover { background: #fff; }
+    .poll-opt.selected {
+      background: #5b21b6;
+      color: #fff;
+      border-color: #5b21b6;
+    }
+
+    .poll-foot {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .card-reaction {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 768px) {
+      .column { flex: 0 0 85vw; }
+      .search-box { min-width: 160px; flex: 1; }
     }
   </style>
 </head>
 <body>
-  <main>
-    <span class="badge">2026 晶盛科技線上研習｜AI Agent 教學影片</span>
-    <h1>1151205 三師爸 AI Agent 教學影片製作</h1>
-    <p>本網站為 AI Agent 教學影片專案成果展示入口，整合 HyperFrames、motion-explainer 與繁體中文旁白字幕工作流。</p>
-    <div class="status">
-      <strong>目前狀態：</strong>網站已成功部署至 GitHub Pages，待教學影片製作完成後將更新影片與展示內容。
+  <!-- 內部資源門禁保護 -->
+  <div id="auth-gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="gate-card">
+      <div class="gate-icon" aria-hidden="true">🔒</div>
+      <h1 id="gate-title">內部資源門禁保護</h1>
+      <p>請輸入通行金鑰以進行通行驗證，檢視「2026 晶盛科技線上研習｜AI Agent 教學影片」完整看板內容。</p>
+      <form class="gate-form" id="gate-form">
+        <input
+          type="password"
+          id="gate-input"
+          class="gate-input"
+          placeholder="請輸入通行金鑰"
+          autocomplete="current-password"
+          required
+        />
+        <button type="submit" id="gate-btn" class="gate-btn">通行驗證</button>
+        <div id="gate-error" class="gate-error" role="alert"></div>
+      </form>
     </div>
-  </main>
+  </div>
+
+  <!-- 主看板區 -->
+  <div id="app" class="locked">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-title" id="board-title">2026 晶盛科技線上研習｜AI Agent 教學影片</div>
+        <div class="brand-meta">
+          <span id="board-author">宋睿偉</span>
+          <span class="pill" id="board-stats">11 個區段 · 31 則貼文</span>
+          <a id="source-link" href="#" target="_blank" rel="noopener noreferrer" style="color:#ffd1a8;text-decoration:underline;">原始看板</a>
+        </div>
+      </div>
+      <div class="controls">
+        <input type="search" id="search-input" class="search-box" placeholder="搜尋區段、標題、內容或提示詞..." />
+        <button type="button" id="layout-btn" class="ctrl-btn">切換格狀總覽</button>
+        <button type="button" id="lock-btn" class="ctrl-btn">鎖定頁面</button>
+      </div>
+    </header>
+
+    <main id="board" class="board-shelf" aria-live="polite"></main>
+  </div>
+
+  <script>
+    const gateEl = document.getElementById("auth-gate");
+    const appEl = document.getElementById("app");
+    const formEl = document.getElementById("gate-form");
+    const inputEl = document.getElementById("gate-input");
+    const btnEl = document.getElementById("gate-btn");
+    const errEl = document.getElementById("gate-error");
+    const boardEl = document.getElementById("board");
+    const searchEl = document.getElementById("search-input");
+    const layoutBtn = document.getElementById("layout-btn");
+    const lockBtn = document.getElementById("lock-btn");
+
+    let boardData = null;
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function decryptBoard(passphrase) {
+      const res = await fetch("./assets/board.enc.json", { cache: "no-store" });
+      if (!res.ok) throw new Error("無法載入加密資料");
+      const pkg = await res.json();
+
+      const enc = new TextEncoder();
+      const keyMaterial = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(passphrase),
+        "PBKDF2",
+        false,
+        ["deriveKey"]
+      );
+
+      const aesKey = await crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          salt: b64ToBytes(pkg.salt),
+          iterations: pkg.iter,
+          hash: "SHA-256"
+        },
+        keyMaterial,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"]
+      );
+
+      const plainBuf = await crypto.subtle.decrypt(
+        { name: "AES-GCM", iv: b64ToBytes(pkg.iv) },
+        aesKey,
+        b64ToBytes(pkg.data)
+      );
+
+      const dec = new TextDecoder();
+      return JSON.parse(dec.decode(plainBuf));
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function linkify(text) {
+      const safe = escapeHtml(text);
+      return safe.replace(
+        /(https?:\/\/[^\s<>"')]+)/g,
+        '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
+      );
+    }
+
+    function renderBoard(filterText = "") {
+      if (!boardData) return;
+      const q = filterText.trim().toLowerCase();
+      boardEl.innerHTML = "";
+
+      let totalPosts = 0;
+      let visibleSections = 0;
+
+      for (const sec of boardData.sections) {
+        const matchedPosts = sec.posts.filter((p) => {
+          if (!q) return true;
+          const hay = [
+            sec.title,
+            p.title || "",
+            p.body || "",
+            p.author || "",
+            p.attachment?.label || "",
+            ...(p.poll?.options || [])
+          ].join("\n").toLowerCase();
+          return hay.includes(q);
+        });
+
+        if (q && matchedPosts.length === 0) continue;
+        visibleSections++;
+        totalPosts += matchedPosts.length;
+
+        const col = document.createElement("section");
+        col.className = "column";
+
+        const header = document.createElement("div");
+        header.className = "col-header";
+        header.innerHTML = `<div class="col-title">${escapeHtml(sec.title)}</div><span class="col-count">${matchedPosts.length}</span>`;
+        col.appendChild(header);
+
+        const list = document.createElement("div");
+        list.className = "col-posts";
+
+        for (const post of matchedPosts) {
+          const card = document.createElement("article");
+          card.className = "card" + (post.cardTheme ? ` theme-${post.cardTheme}` : "");
+
+          const meta = document.createElement("div");
+          meta.className = "card-meta";
+          meta.innerHTML = `<span class="card-author">${escapeHtml(post.author || "")}</span><span>${escapeHtml(post.time || "")}</span>`;
+          card.appendChild(meta);
+
+          if (post.title) {
+            const h2 = document.createElement("h2");
+            h2.className = "card-title";
+            h2.textContent = post.title;
+            card.appendChild(h2);
+          }
+
+          if (post.body) {
+            const body = document.createElement("div");
+            body.className = "card-body";
+            body.innerHTML = linkify(post.body);
+            card.appendChild(body);
+          }
+
+          if (post.copyable && post.body) {
+            const cbtn = document.createElement("button");
+            cbtn.type = "button";
+            cbtn.className = "copy-btn";
+            cbtn.textContent = "📋 複製提示詞";
+            cbtn.addEventListener("click", async () => {
+              try {
+                await navigator.clipboard.writeText(post.body);
+                cbtn.textContent = "✓ 已複製";
+                setTimeout(() => (cbtn.textContent = "📋 複製提示詞"), 1800);
+              } catch {
+                cbtn.textContent = "複製失敗";
+              }
+            });
+            card.appendChild(cbtn);
+          }
+
+          if (post.poll) {
+            const plist = document.createElement("div");
+            plist.className = "poll-list";
+            post.poll.options.forEach((opt) => {
+              const obtn = document.createElement("button");
+              obtn.type = "button";
+              obtn.className = "poll-opt";
+              obtn.textContent = opt;
+              obtn.addEventListener("click", () => {
+                plist.querySelectorAll(".poll-opt").forEach((b) => b.classList.remove("selected"));
+                obtn.classList.add("selected");
+              });
+              plist.appendChild(obtn);
+            });
+            card.appendChild(plist);
+
+            const pfoot = document.createElement("div");
+            pfoot.className = "poll-foot";
+            pfoot.innerHTML = `<span>互動投票預覽</span><span>${escapeHtml(post.poll.totalVotes)}</span>`;
+            card.appendChild(pfoot);
+          }
+
+          if (post.attachment) {
+            const att = post.attachment;
+            const a = document.createElement("a");
+            a.className = "att-box";
+            a.href = att.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            const typeMap = { video: "影片", youtube: "YouTube", image: "圖片", link: "連結" };
+            const badge = typeMap[att.type] || "附件";
+            a.innerHTML = `
+              ${att.thumb ? `<img class="att-thumb" src="${escapeHtml(att.thumb)}" alt="${escapeHtml(att.label)}" loading="lazy" referrerpolicy="no-referrer" />` : ""}
+              <div class="att-info">
+                <span>${escapeHtml(att.label)}</span>
+                <span class="att-badge">${badge}</span>
+              </div>
+            `;
+            card.appendChild(a);
+          }
+
+          if (post.reaction) {
+            const react = document.createElement("div");
+            react.className = "card-reaction";
+            react.textContent = post.reaction;
+            card.appendChild(react);
+          }
+
+          list.appendChild(card);
+        }
+
+        col.appendChild(list);
+        boardEl.appendChild(col);
+      }
+
+      document.getElementById("board-stats").textContent = `${visibleSections} 個區段 · ${totalPosts} 則貼文`;
+    }
+
+    function openBoard(data) {
+      boardData = data;
+      document.getElementById("board-title").textContent = data.title;
+      document.getElementById("board-author").textContent = data.author;
+      document.getElementById("source-link").href = data.sourceUrl;
+      renderBoard();
+      gateEl.classList.add("hidden");
+      appEl.classList.remove("locked");
+    }
+
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errEl.textContent = "";
+      btnEl.disabled = true;
+      btnEl.textContent = "驗證中...";
+      try {
+        const data = await decryptBoard(inputEl.value.trim());
+        openBoard(data);
+        inputEl.value = "";
+      } catch {
+        errEl.textContent = "通行金鑰錯誤，請重新確認後再試。";
+      } finally {
+        btnEl.disabled = false;
+        btnEl.textContent = "通行驗證";
+      }
+    });
+
+    searchEl.addEventListener("input", () => renderBoard(searchEl.value));
+
+    layoutBtn.addEventListener("click", () => {
+      const isGrid = boardEl.classList.toggle("grid-mode");
+      layoutBtn.classList.toggle("active", isGrid);
+      layoutBtn.textContent = isGrid ? "切換欄式瀏覽" : "切換格狀總覽";
+    });
+
+    lockBtn.addEventListener("click", () => {
+      boardData = null;
+      boardEl.innerHTML = "";
+      searchEl.value = "";
+      appEl.classList.add("locked");
+      gateEl.classList.remove("hidden");
+      inputEl.focus();
+    });
+  </script>
 </body>
 </html>
