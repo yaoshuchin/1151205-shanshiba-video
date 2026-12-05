@@ -1,0 +1,29 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# Environment & Secrets
+.env
+.env.*
+*.key
+*.pem
+
+# Node / Python
+node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# HyperFrames & Video Render Caches
+.hyperframes/
+review/
+renders/draft*.mp4
+assets/voice/raw/
+assets/voice/fix/
+*.tmp.*
