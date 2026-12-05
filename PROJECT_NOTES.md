@@ -6,7 +6,8 @@
   - 安裝並驗證工具環境：`hyperframes` (`0.10.15`)、Python 套件（`pillow`、`fonttools`、`brotli`、`edge-tts`）、HyperFrames 官方核心技能（`hyperframes`、`hyperframes-cli`、`hyperframes-registry`、`media-use`、`reverse-any-video`、`style-sampling`）。
   - 針對 Windows 11 + HyperFrames 0.10.15 進行環境適配：新增純 Python 版 `fetch_fonts.py`，並於 `motion-explainer/SKILL.md` 補上 PowerShell 與新版 HyperFrames 對接說明。
   - 擷取並整理研習 Padlet 看板內容至 `docs/padlet-resources.md`。
-  - 完成專案初始化（`ANTIGRAVITY.md`、`README.md`、`.gitignore`、`PROJECT_NOTES.md`、`FILE_INDEX.md`）與 Git / GitHub 私有儲存庫設定。
+  - 完成專案初始化（`ANTIGRAVITY.md`、`README.md`、`.gitignore`、`PROJECT_NOTES.md`、`FILE_INDEX.md`）與 Git / GitHub 儲存庫設定。
+  - 將 GitHub 儲存庫轉為 Public，新增 `index.html` 並啟用 GitHub Pages。
 
 ## 下一步
 - 等待使用者指示要製作的第一支教學影片主題（例如：英語迷思〈為什麼 Does she likes 多了一個 s 就錯了？〉、水循環、或自訂主題）。

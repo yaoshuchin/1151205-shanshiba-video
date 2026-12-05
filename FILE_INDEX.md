@@ -9,4 +9,5 @@
 | `.gitignore` | Git 設定 | 排除 `node_modules/`、`.hyperframes/`、草稿輸出與敏感環境檔 |
 | `PROJECT_NOTES.md` | 進度筆記 | 已完成事項、下一步計畫與踩坑紀錄 |
 | `FILE_INDEX.md` | 索引文件 | 本專案所有重要檔案之目錄索引 |
+| `index.html` | 展示首頁 | GitHub Pages 專案入口頁 |
 | `docs/padlet-resources.md` | 參考資料 | 2026 晶盛科技線上研習 Padlet 看板完整摘要、提示詞與相關 Repo 連結 |

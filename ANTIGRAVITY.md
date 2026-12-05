@@ -4,8 +4,8 @@
 - **專案名稱**：1151205三師爸影片製作
 - **用途**：2026 晶盛科技線上研習｜AI Agent 教學影片製作與展示工作區
 - **本機路徑**：`c:\antigravity\1151205三師爸影片製作`
-- **GitHub 儲存庫**：`yaoshuchin/1151205-shanshiba-video`（Private）
-- **部署目標**：GitHub Pages（待影片與展示頁完成後啟用）
+- **GitHub 儲存庫**：`yaoshuchin/1151205-shanshiba-video`（Public）
+- **部署目標**：GitHub Pages（`https://yaoshuchin.github.io/1151205-shanshiba-video/`）
 - **參考看板**：[2026 晶盛科技線上研習｜AI Agent 教學影片](https://padlet.com/qianyikeji1/2026-ai-agent-s0263rsf99ftv7buw9wg)
 
 ## 資安與保密規則
